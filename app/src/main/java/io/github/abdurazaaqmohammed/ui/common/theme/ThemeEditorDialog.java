@@ -373,7 +373,6 @@ public final class ThemeEditorDialog {
             colorsHeader.setOrientation(LinearLayout.HORIZONTAL);
             colorsHeader.setGravity(Gravity.CENTER_VERTICAL);
             colorsHeader.setPadding(0, dp(activity, 16), 0, dp(activity, 4));
-                    dp(activity, 12), dp(activity, 4));
             TextView colorsTitle = new TextView(activity);
             colorsTitle.setText(R.string.theme_editor_section_colors);
             colorsTitle.setTextSize(14);
