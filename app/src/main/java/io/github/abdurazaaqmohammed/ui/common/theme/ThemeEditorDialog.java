@@ -380,15 +380,43 @@ public final class ThemeEditorDialog {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
+                        com.google.android.material.card.MaterialCardView colorCard =
+                    new com.google.android.material.card.MaterialCardView(activity);
+            colorCard.setRadius(dp(activity, 12));
+            colorCard.setCardElevation(0f);
+            colorCard.setStrokeWidth(dp(activity, 1));
+            colorCard.setStrokeColor(com.google.android.material.color.MaterialColors.getColor(
+                    activity, com.google.android.material.R.attr.colorOutlineVariant, 0));
+            colorCard.setVisibility(View.GONE);
+
             LinearLayout colorList = new LinearLayout(activity);
             colorList.setOrientation(LinearLayout.VERTICAL);
-            for (String token : CHIP_TOKENS) {
-                colorList.addView(colorChip(activity, token));
+            for (int i = 0; i < CHIP_TOKENS.length; i++) {
+                if (i > 0) {
+                    View divider = new View(activity);
+                    divider.setBackgroundColor(
+                            com.google.android.material.color.MaterialColors.getColor(activity,
+                                    com.google.android.material.R.attr.colorOutlineVariant, 0));
+                    colorList.addView(divider, marginParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, dp(activity, 1),
+                            dp(activity, 68), 0, 0, 0));
+                }
+                colorList.addView(colorChip(activity, CHIP_TOKENS[i]));
             }
-            root.addView(colorList, new LinearLayout.LayoutParams(
+            colorCard.addView(colorList, new ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT));
+            root.addView(colorCard, marginParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    dp(activity, 8), dp(activity, 4), dp(activity, 8), padSmall));
+
+            colorsArrow.setRotation(-90f);
             colorsHeader.setOnClickListener(v -> {
+                boolean open = colorCard.getVisibility() != View.VISIBLE;
+                colorCard.setVisibility(open ? View.VISIBLE : View.GONE);
+                colorsArrow.animate().rotation(open ? 0f : -90f).setDuration(200).start();
+            });
                 boolean open = colorList.getVisibility() != View.VISIBLE;
                 colorList.setVisibility(open ? View.VISIBLE : View.GONE);
                 colorsHeader.setText(colorsTitle + (open ? "  \u25BC" : "  \u25B6"));
@@ -509,16 +537,19 @@ public final class ThemeEditorDialog {
         // ----- color chips -----
 
         /** One labeled chip: rounded swatch + short human-readable caption. */
-        private View colorChip(AppCompatActivity activity, String token) {
+                private View colorChip(AppCompatActivity activity, String token) {
             LinearLayout row = new LinearLayout(activity);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(dp(activity, 12), dp(activity, 6), dp(activity, 12), dp(activity, 6));
+            row.setPadding(dp(activity, 16), dp(activity, 10), dp(activity, 16), dp(activity, 10));
+            android.util.TypedValue ripple = new android.util.TypedValue();
+            activity.getTheme().resolveAttribute(
+                    android.R.attr.selectableItemBackground, ripple, true);
+            row.setBackgroundResource(ripple.resourceId);
 
             View swatch = new View(activity);
             GradientDrawable bg = new GradientDrawable();
-            bg.setShape(GradientDrawable.RECTANGLE);
-            bg.setCornerRadius(dp(activity, 10));
+            bg.setShape(GradientDrawable.OVAL);
             Integer value = draft.colors.get(token);
             bg.setColor(value == null ? 0xFF757575 : value);
             bg.setStroke(dp(activity, 1), 0x66808080);
@@ -529,17 +560,17 @@ public final class ThemeEditorDialog {
             LinearLayout text = new LinearLayout(activity);
             text.setOrientation(LinearLayout.VERTICAL);
             TextView name = new TextView(activity);
-            name.setTextSize(15);
+            name.setTextSize(16);
             name.setText(colorLabel(activity, token));
             text.addView(name);
             TextView caption = new TextView(activity);
-            caption.setTextSize(12);
+            caption.setTextSize(13);
             caption.setAlpha(0.7f);
             caption.setText(value == null
                     ? activity.getString(R.string.theme_editor_default) : hex(value));
             text.addView(caption);
             LinearLayout.LayoutParams textParams = marginParams(
-                    0, ViewGroup.LayoutParams.WRAP_CONTENT, dp(activity, 12), 0, 0, 0);
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, dp(activity, 16), 0, 0, 0);
             textParams.weight = 1f;
             row.addView(text, textParams);
 
@@ -561,8 +592,7 @@ public final class ThemeEditorDialog {
             if (swatch == null) return;
             Integer value = draft.colors.get(token);
             GradientDrawable bg = new GradientDrawable();
-            bg.setShape(GradientDrawable.RECTANGLE);
-            bg.setCornerRadius(dp(activity, 10));
+            bg.setShape(GradientDrawable.OVAL);
             bg.setColor(value == null ? 0xFF757575 : value);
             bg.setStroke(dp(activity, 1), 0x66808080);
             swatch.setBackground(bg);
