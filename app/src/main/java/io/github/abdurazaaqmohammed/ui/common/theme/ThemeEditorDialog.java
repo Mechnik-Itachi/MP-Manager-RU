@@ -723,7 +723,7 @@ public final class ThemeEditorDialog {
                 this.view = new LinearLayout(activity);
                 this.view.setOrientation(LinearLayout.HORIZONTAL);
                 this.view.setGravity(Gravity.CENTER_VERTICAL);
-                                LinearLayout text = new LinearLayout(activity);
+                     LinearLayout text = new LinearLayout(activity);
                 text.setOrientation(LinearLayout.VERTICAL);
                 this.label = new TextView(activity);
                 this.label.setTextSize(16);
@@ -733,7 +733,6 @@ public final class ThemeEditorDialog {
                 this.status.setTextSize(12);
                 text.addView(status);
                 this.view.addView(text, new LinearLayout.LayoutParams(
-                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                         0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                 MaterialButton pick = outlinedButton(activity,
                         slot == LocalThemes.ImageSlot.WALLPAPER
