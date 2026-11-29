@@ -368,19 +368,28 @@ public final class ThemeEditorDialog {
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT, 0, 0, 0, padSmall));
 
-            // Colors: one collapsible list.
-            TextView colorsHeader = new TextView(activity);
-            colorsHeader.setTextSize(14);
-            colorsHeader.setTypeface(null, Typeface.BOLD);
+                        // Colors: one collapsible list.
+            LinearLayout colorsHeader = new LinearLayout(activity);
+            colorsHeader.setOrientation(LinearLayout.HORIZONTAL);
+            colorsHeader.setGravity(Gravity.CENTER_VERTICAL);
             colorsHeader.setPadding(dp(activity, 12), dp(activity, 12),
                     dp(activity, 12), dp(activity, 4));
-            String colorsTitle = activity.getString(R.string.theme_editor_section_colors);
-            colorsHeader.setText(colorsTitle + "  \u25BC");
+            TextView colorsTitle = new TextView(activity);
+            colorsTitle.setText(R.string.theme_editor_section_colors);
+            colorsTitle.setTextSize(14);
+            colorsTitle.setTypeface(null, Typeface.BOLD);
+            colorsHeader.addView(colorsTitle);
+            ImageView colorsArrow = new ImageView(activity);
+            colorsArrow.setImageResource(R.drawable.arrow_drop_down_24px);
+            colorsArrow.setImportantForAccessibility(
+                    View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            colorsHeader.addView(colorsArrow, new LinearLayout.LayoutParams(
+                    dp(activity, 24), dp(activity, 24)));
             root.addView(colorsHeader, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT));
 
-                        com.google.android.material.card.MaterialCardView colorCard =
+            com.google.android.material.card.MaterialCardView colorCard =
                     new com.google.android.material.card.MaterialCardView(activity);
             colorCard.setRadius(dp(activity, 12));
             colorCard.setCardElevation(0f);
@@ -416,10 +425,6 @@ public final class ThemeEditorDialog {
                 boolean open = colorCard.getVisibility() != View.VISIBLE;
                 colorCard.setVisibility(open ? View.VISIBLE : View.GONE);
                 colorsArrow.animate().rotation(open ? 0f : -90f).setDuration(200).start();
-            });
-                boolean open = colorList.getVisibility() != View.VISIBLE;
-                colorList.setVisibility(open ? View.VISIBLE : View.GONE);
-                colorsHeader.setText(colorsTitle + (open ? "  \u25BC" : "  \u25B6"));
             });
 
             TextView colorMore = new TextView(activity);
